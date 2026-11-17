@@ -30,3 +30,5 @@ htmlcov/
 target/
 
 _dashboard/
+
+build/
