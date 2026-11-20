@@ -64,7 +64,7 @@ class ActivityLog:
             entries = [e for e in entries if q in e["detail"].lower()]
         entries.sort(key=lambda e: e["id"], reverse=(sort == "desc"))
         total = len(entries)
-        page = entries[offset:offset + limit]
+        page = entries[offset : offset + limit]
         return {
             "entries": page,
             "total": total,
@@ -115,7 +115,14 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Unity3D MCP", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://127.0.0.1:10830",
+        "http://localhost:10830",
+        "tauri://localhost",
+        "http://tauri.localhost",
+        "https://tauri.localhost",
+    ],
+    allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -141,9 +148,7 @@ async def get_logs(
     log = getattr(request.app.state, "activity_log", None)
     if not log:
         return {"entries": [], "total": 0, "limit": limit, "offset": offset, "max_entries": 0, "sort": sort}
-    return log.query(
-        limit=limit, offset=offset, level=level, kind=kind, search=search, sort=sort, after_id=after_id
-    )
+    return log.query(limit=limit, offset=offset, level=level, kind=kind, search=search, sort=sort, after_id=after_id)
 
 
 @app.get("/api/logs/stats")
