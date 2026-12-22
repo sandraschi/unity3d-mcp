@@ -11,6 +11,8 @@ Prometheus metrics, JSON logs for Loki, optional Docker monitoring profile.
 
 Enable/disable: `UNITY3D_MCP_METRICS_ENABLED=true|false`
 
+The sidecar listens on `127.0.0.1`; set `PROMETHEUS_HOST=0.0.0.0` to open it (the Docker image does).
+
 Install optional dep:
 
 ```powershell

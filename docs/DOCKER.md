@@ -33,6 +33,7 @@ docker compose --profile monitoring up -d
 | Variable | Default | Purpose |
 |----------|---------|---------|
 | `MCP_PORT` | 10831 | HTTP MCP |
+| `PROMETHEUS_HOST` | 0.0.0.0 | Metrics bind address (outside Docker the default is 127.0.0.1) |
 | `PROMETHEUS_PORT` | 9092 | Metrics sidecar |
 | `UNITY3D_MCP_LOG_FORMAT` | json | Loki-friendly logs |
 | `UNITY3D_MCP_BRIDGE_HOST` | host.docker.internal | Reach host Unity bridge |

@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased] - 2026-09-03
 
+### Fixed
+- **Metrics server no longer listens on the network**: port 9092 was open on all interfaces, which makes
+  Windows Firewall prompt. It now uses `127.0.0.1`; set `PROMETHEUS_HOST=0.0.0.0` to open it (the Docker image does).
+
 ### Added (backport from overte-mcp/resonite-mcp: animate + fixture spawner)
 - `MCPBridge.cs`: `animate_object`/`stop_animation` actions - loop-animate an object in place
   (spin/bob/bounce) via a new `_activeAnimations` dict ticked from `Update()`, following the
