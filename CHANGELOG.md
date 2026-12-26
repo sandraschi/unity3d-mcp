@@ -8,6 +8,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased] - 2026-09-03
 
 ### Fixed
+- **`unity3d_agentic_workflow` could not be called**: its `ctx` was typed `Any`, so clients had to supply it, and the
+  prompt was sent as a dict, which FastMCP 3 rejects (fleet BUG-118). It now returns the LLM's plan as text.
 - **Metrics server no longer listens on the network**: port 9092 was open on all interfaces, which makes
   Windows Firewall prompt. It now uses `127.0.0.1`; set `PROMETHEUS_HOST=0.0.0.0` to open it (the Docker image does).
 

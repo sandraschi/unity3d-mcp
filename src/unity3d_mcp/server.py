@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any
 
 import structlog
-from fastmcp import FastMCP
+from fastmcp import Context, FastMCP
 from fastmcp.server import create_proxy
 from fastmcp.server.providers.skills import SkillsDirectoryProvider
 from pydantic import BaseModel, Field
@@ -418,7 +418,7 @@ async def unity3d_disk_api(
 
 
 @app.tool()
-async def unity3d_agentic_workflow(ctx: Any, goal: str) -> str:
+async def unity3d_agentic_workflow(ctx: Context, goal: str) -> str:
     """Perform an autonomous Unity3D workflow by orchestrating multiple tools using AI sampling.
 
     This tool is a SEP-1577 compliant agentic entry point. It leverages dual-mode capabilities:
@@ -458,12 +458,12 @@ Always start by checking if the project path is valid.
     try:
         # Perform autonomous sampling (SEP-1577 Pattern)
         # Note: In production, we would dynamically pull the tool descriptions from self.app.list_tools()
-        result = await ctx.sample(
-            messages=[{"role": "user", "content": mission_instructions}], max_tokens=2000, temperature=0.0
-        )
+        result = await ctx.sample(messages=mission_instructions, max_tokens=2000, temperature=0.0)
+        if not result.text:
+            raise ValueError("the host LLM returned no text")
 
         logger.info("Agentic workflow completed successfully")
-        return f"Unity3D Agentic Workflow Result for '{goal}':\n\n{result.content}"
+        return f"Unity3D Agentic Workflow Result for '{goal}':\n\n{result.text}"
 
     except Exception as e:
         error_msg = f"Agentic workflow failed: {e!s}"
